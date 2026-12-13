@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .field { @apply w-full rounded-lg border border-ink/20 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal; }
+  .btn { @apply rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink/85 focus:outline-none focus:ring-2 focus:ring-teal focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-ink/30; }
+  .btn-ghost { @apply rounded-lg border border-ink/25 px-3 py-1.5 text-sm font-medium hover:bg-mist focus:outline-none focus:ring-2 focus:ring-teal; }
+  .btn-danger { @apply rounded-lg border border-stub/50 px-3 py-1.5 text-sm font-medium text-stub hover:bg-stub/10 focus:outline-none focus:ring-2 focus:ring-stub; }
+}

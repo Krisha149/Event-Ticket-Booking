@@ -1,0 +1,66 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.4, pluggy-1.7.0 -- /usr/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/event-ticket-booking/backend
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.0, anyio-4.16.0, cov-6.0.0
+collecting ... collected 35 items
+
+tests/test_auth.py::test_register_returns_token_and_user_role PASSED     [  2%]
+tests/test_auth.py::test_configured_admin_email_gets_admin_role PASSED   [  5%]
+tests/test_auth.py::test_duplicate_email_rejected PASSED                 [  8%]
+tests/test_auth.py::test_register_validation PASSED                      [ 11%]
+tests/test_auth.py::test_login_success_and_failure PASSED                [ 14%]
+tests/test_auth.py::test_protected_routes_require_valid_token PASSED     [ 17%]
+tests/test_bookings.py::test_booking_reduces_seats_and_stores_record PASSED [ 20%]
+tests/test_bookings.py::test_total_uses_price_at_time_of_booking PASSED  [ 22%]
+tests/test_bookings.py::test_invalid_ticket_counts_rejected_and_seats_unchanged[0] PASSED [ 25%]
+tests/test_bookings.py::test_invalid_ticket_counts_rejected_and_seats_unchanged[-1] PASSED [ 28%]
+tests/test_bookings.py::test_invalid_ticket_counts_rejected_and_seats_unchanged[1.5] PASSED [ 31%]
+tests/test_bookings.py::test_invalid_ticket_counts_rejected_and_seats_unchanged[2] PASSED [ 34%]
+tests/test_bookings.py::test_invalid_ticket_counts_rejected_and_seats_unchanged[None] PASSED [ 37%]
+tests/test_bookings.py::test_invalid_ticket_counts_rejected_and_seats_unchanged[True] PASSED [ 40%]
+tests/test_bookings.py::test_cannot_book_more_than_available PASSED      [ 42%]
+tests/test_bookings.py::test_can_book_exactly_remaining_then_sold_out PASSED [ 45%]
+tests/test_bookings.py::test_cannot_book_past_event PASSED               [ 48%]
+tests/test_bookings.py::test_book_unknown_event_404 PASSED               [ 51%]
+tests/test_bookings.py::test_my_bookings_lists_only_own PASSED           [ 54%]
+tests/test_bookings.py::test_cancel_returns_seats_and_marks_cancelled PASSED [ 57%]
+tests/test_bookings.py::test_cannot_cancel_twice PASSED                  [ 60%]
+tests/test_bookings.py::test_only_owner_can_cancel PASSED                [ 62%]
+tests/test_bookings.py::test_cannot_cancel_after_event_started PASSED    [ 65%]
+tests/test_bookings.py::test_cancel_unknown_booking_404 PASSED           [ 68%]
+tests/test_bookings.py::test_deleting_event_removes_its_bookings PASSED  [ 71%]
+tests/test_events.py::test_admin_can_create_event PASSED                 [ 74%]
+tests/test_events.py::test_regular_user_cannot_create_update_delete_or_add_seats PASSED [ 77%]
+tests/test_events.py::test_duplicate_event_code_rejected_on_create PASSED [ 80%]
+tests/test_events.py::test_duplicate_event_code_rejected_on_update PASSED [ 82%]
+tests/test_events.py::test_update_keeps_own_code_and_changes_fields PASSED [ 85%]
+tests/test_events.py::test_create_validation PASSED                      [ 88%]
+tests/test_events.py::test_delete_event PASSED                           [ 91%]
+tests/test_events.py::test_list_returns_only_upcoming_sorted PASSED      [ 94%]
+tests/test_events.py::test_search_filters PASSED                         [ 97%]
+tests/test_events.py::test_add_seats PASSED                              [100%]
+
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.12/dist-packages/starlette/testclient.py:40
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+
+---------- coverage: platform linux, python 3.12.3-final-0 -----------
+Name                     Stmts   Miss  Cover   Missing
+------------------------------------------------------
+app/__init__.py              0      0   100%
+app/auth_service.py         37      0   100%
+app/booking_service.py      43      1    98%   27
+app/database.py             13      0   100%
+app/errors.py                5      0   100%
+app/event_service.py       103      4    96%   38, 45, 52, 59
+app/main.py                 68      3    96%   17-18, 45
+app/security.py             26      0   100%
+------------------------------------------------------
+TOTAL                      295      8    97%
+
+======================== 35 passed, 1 warning in 2.79s =========================
